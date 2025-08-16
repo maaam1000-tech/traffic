@@ -1,0 +1,59 @@
+
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شعبة السير — لوحة التحكم + ربط API</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<header><strong>شعبة السير — لوحة التحكم</strong></header>
+<div class="container">
+
+  <div class="card">
+    <h3>ربط واجهة الـ API (Railway)</h3>
+    <div class="controls">
+      <input id="api" placeholder="https://your-app.up.railway.app" style="flex:1;min-width:280px">
+      <button id="api-save" class="primary">حفظ</button>
+      <button id="api-ping">اختبار الاتصال</button>
+      <span class="small" style="margin-inline-start:auto">الحالي: <span id="api-badge" class="small">غير متصل</span></span>
+    </div>
+    <div class="note small">يتم حفظ الرابط في المتصفح (localStorage). بعد الحفظ اضغط "اختبار الاتصال" للتأكد من `/api/health`.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>تسجيل موظف (مرة واحدة)</h3>
+      <div class="controls">
+        <input id="en-national" placeholder="رقم الهوية">
+        <input id="en-name" placeholder="الاسم">
+        <button id="btn-enroll" class="primary">التقاط وتسجيل الوجه</button>
+      </div>
+      <div class="small" id="en-status"></div>
+    </div>
+
+    <div class="card">
+      <h3>تسجيل الدخول / الخروج (مع قفل جغرافي)</h3>
+      <div class="controls">
+        <input id="lo-national" placeholder="رقم الهوية">
+        <button id="btn-login" class="primary">تأكيد الهوية (دخول)</button>
+        <button id="btn-logout">خروج</button>
+      </div>
+      <div class="small" id="login-status"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>الكاميرا</h3>
+    <video id="vid" autoplay playsinline muted></video>
+    <canvas id="snap" style="display:none"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>سجل اليوم (عرض تجريبي أوفلاين)</h3>
+    <table class="table">
+      <thead><tr><th>رقم الهوية</th><th>الاسم</th><th>الفرع</th><th>التاريخ</th><th>الدخول</th><th>الخروج</th><th>الحالة</th></tr></thead>
+      <tbody id="att-body"></tbody>
+    </table>
+  </div>
+
+</div>
+<script src="assets/app.js"></script>
+</body></html>
